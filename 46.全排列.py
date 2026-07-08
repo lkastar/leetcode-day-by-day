@@ -9,15 +9,17 @@ class Solution:
     def permute(self, nums: List[int]) -> List[List[int]]:
         n = len(nums)
         ans = []
-        path = [0] * n # 沿 dfs 路径记录全排列，0 占位
+        path = []
 
-        def dfs(i, s): # 从候选集合 s 中构建 >= i的序列
+        def dfs(i, s):
             if i == n:
-                ans.append(path.copy()) # 深拷贝
+                ans.append(path.copy())
                 return
-            for x in s: # 从 s 中枚举填入下一个位置的 x
-                path[i] = x
-                dfs(i + 1, s - {x}) # 子问题：从剩余未选数字中构建 >= i + 1 的部分
+
+            for x in s:
+                path.append(x)
+                dfs(i + 1, s - {x})
+                path.pop()
 
         dfs(0, set(nums))
 
