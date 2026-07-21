@@ -4,13 +4,16 @@
 # [155] 最小栈
 #
 
+from math import inf
+
 # @lc code=start
 class MinStack:
 
     def __init__(self):
-        self.st = [(0, inf)]
+        self.st = [(0, inf)] # 每次记录下当前栈顶对应的min
 
     def push(self, value: int) -> None:
+        # 入栈：与上一个栈顶的min做比较
         self.st.append((value, min(value, self.st[-1][1])))
 
     def pop(self) -> None:

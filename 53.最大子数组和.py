@@ -7,6 +7,7 @@
 # @lc code=start
 # 前缀和
 class Solution(object):
+    # 前缀和
     def maxSubArray1(self, nums):
         """
         :type nums: List[int]
@@ -24,27 +25,23 @@ class Solution(object):
             min_prefix = min(min_prefix, sum)
 
         return ans
-
     
+    # dp
     def maxSubArray(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-        # 最大子数组（连续）
-        # 对于当前元素x，只有两种选择：
-        #   1. 上一个子数组和对 x 是增益 -> 接着
-        #   2. 上一个子数组和对 x 是负  -> 自己另起炉灶
+        # 最大连续子数组
+        # 对于当前元素cur，有两个选择
+        # 1. 接在前面前面的子数组后面
+        # 2. 自己作为新的起点
 
-        ans = nums[0]
-        cur = nums[0] # 记录以当前数结尾的最大子数组和
+        cur = nums[0] # 以当前元素结尾的最大连续子数组和
+        ans = nums[0] # 全局最大子数组和
 
         for x in nums[1:]:
-            cur = max(x, cur + x) # 选择
-            ans = max(cur, ans)
+            cur = max(cur + x, x) # 选择：接在前面 or 重新开始
+            ans = max(ans, cur)
 
-        return ans 
-
+        return ans
+        
 # @lc code=end
 
 
